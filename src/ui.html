@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src %%HASHES%%; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="application-name" content="OTP Converter">
+<meta name="application-version" content="1.0">
+%%THEME%%
+<title>OTP Converter · Convert authenticator QR codes</title>
+<style>%%STYLE%%</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-camera" viewBox="0 0 24 24"><path d="M8 5.8 9.6 3.5h4.8L16 5.8h3.8A2.2 2.2 0 0 1 22 8v10a2.2 2.2 0 0 1-2.2 2.2H4.2A2.2 2.2 0 0 1 2 18V8a2.2 2.2 0 0 1 2.2-2.2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 17 5-5 4.5 4.5L16 13l5 5"/><circle cx="15.8" cy="8.5" r="1.8"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3.8 5v6C3.8 16 7 20 12 22c5-2 8.2-6 8.2-11V5Z"/><path d="m8.5 12 2.2 2.2 4.9-5"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-6-2.6-10-1.5v14c4-1.1 8-.5 10 1.5 2-2 6-2.6 10-1.5v-14C18 3.4 14 4 12 6v14"/></symbol>
+ <symbol id="i-erase" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5.3 6l1 13q.1 2 2 2h7.4q1.9 0 2-2l1-13M10 10v7m4-7v7"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4.7A1.7 1.7 0 0 0 13.8 3H5a2 2 0 0 0-2 2v8.8a1.7 1.7 0 0 0 1.7 1.7H5"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="5.6"/><path d="m12 11 9-9m-5 5 3 3m0-6 3 3M6.7 16.4h.1"/></symbol>
+ <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 5v5h5M20 19v-5h-5M4 10a8.3 8.3 0 0 1 15-3M20 14a8.3 8.3 0 0 1-15 3"/></symbol>
+ <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 14h3v3h-3zM21 14v3m0 4h-4m-4 0h.1"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="m9.5 14.5 5-5M7.5 11l-3 3a4 4 0 0 0 5.7 5.7l3-3m-2.4-9.4 3-3a4 4 0 0 1 5.7 5.7l-3 3"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#526d8f"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M9 9h7.5v7.5H9zM9 23.5h7.5V31H9zM23.5 9H31v7.5h-7.5z"/></g><path d="M22 22h5v5h-5zm5 5h5v5h-5z" fill="#dce7f5"/></svg>OTP Converter</div>
+  <div class="apart"><span class="local"><svg class="ic"><use href="#i-shield"/></svg>Processed locally</span><button class="plain" id="help" aria-label="How to use" title="How to use"><svg class="ic"><use href="#i-book"/></svg><span>How to use</span></button>
+   <div class="theme" role="group" aria-label="Color theme">
+    <button type="button" id="lightTheme" data-theme="light" title="Light theme" aria-label="Light theme" aria-pressed="false">
+     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    </button>
+    <button type="button" id="darkTheme" data-theme="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false">
+     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
+    </button>
+   </div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="intro">
+  <h1>Convert authenticator QR codes</h1>
+  <p>Import QR codes from your authenticator or a site's setup page. Choose the format your new app accepts.</p>
+ </div>
+ <div class="panes">
+  <section class="card scan">
+   <div class="sectionTitle"><h2>Import</h2><button id="paste" class="link"><svg class="ic"><use href="#i-link"/></svg>Paste URIs</button></div>
+   <div id="drop" class="drop">
+    <svg class="art" viewBox="0 0 172 114" role="presentation" aria-hidden="true">
+     <path fill="#d9d9d9" stroke="#9a9a9a" stroke-width="1.3" d="m48 21 65-10q8-1 9 7l9 62q1 8-7 9L59 99q-8 1-9-7l-9-62q-1-8 7-9"/>
+     <rect x="49.5" y="18.5" width="78" height="78" rx="10" fill="#fff" stroke="#999999" stroke-width="1.4"/>
+     <g fill="#242424"><path fill-rule="evenodd" d="M62 31h20v20H62zm5 5v10h10V36zm28-5h20v20H95zm5 5v10h10V36zM62 64h20v20H62zm5 5v10h10V69z"/>
+     <path d="M70 39h4v4h-4zm33 0h4v4h-4zM70 72h4v4h-4zM86 31h5v9h-5zm0 14h5v12h-5zm-24 10h10v5H62zm15 0h5v5h-5zm18 0h9v5h-9zm14 0h6v10h-6zm-23 9h5v10h-5zm10 0h8v5h-8zm0 9h8v5h-8zm13-4h6v5h-6zm-23 10h5v5h-5zm18 0h11v5h-11z"/></g>
+     <path stroke="var(--scan-glow)" stroke-width="10" opacity=".23" d="M30 58h116"/><path stroke="var(--scan-line)" stroke-width="2.8" stroke-linecap="round" d="M30 58h116"/>
+     <path d="M34 28V19q0-7 7-7h9m76 0h9q7 0 7 7v9m0 58v9q0 7-7 7h-9m-76 0h-9q-7 0-7-7v-9" stroke="#727272" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    </svg>
+    <strong>Drop QR images here</strong>
+    <span class="small">PNG, JPG, or WebP · Single codes or grids</span>
+    <button id="choose" class="secondary"><svg class="ic"><use href="#i-image"/></svg>Choose images</button>
+   </div>
+   <input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+   <button id="camera" class="primary"><svg class="ic"><use href="#i-camera"/></svg>Scan with camera</button>
+   <div id="live" hidden>
+    <div class="feed"><video muted autoplay playsinline></video><div class="target"></div></div>
+    <div id="camText">Fit the whole QR code inside the frame.</div>
+    <div class="row"><button id="switch" class="secondary" hidden><svg class="ic"><use href="#i-refresh"/></svg>Switch camera</button><button id="cancel" class="secondary">Stop scanning</button></div>
+   </div>
+  </section>
+  <section class="card result">
+   <div class="sectionTitle"><h2>Accounts <span id="count">0</span></h2><button id="reset" class="plain" disabled><svg class="ic"><use href="#i-erase"/></svg>Clear all</button></div>
+   <div id="batches" hidden></div>
+   <div id="message" role="status" hidden></div>
+   <details id="failures" hidden>
+    <summary id="failureTitle"></summary>
+    <ul id="failureList" tabindex="0" aria-label="Image import errors"></ul>
+   </details>
+   <div id="empty">
+    <div class="ghost"><svg class="ic"><use href="#i-key"/></svg></div>
+    <strong>No accounts yet</strong>
+    <p>Import a code to choose a format for<br>your new authenticator app.</p>
+    <button id="demo" class="link">Try a sample QR code <svg class="ic"><use href="#i-next"/></svg></button>
+   </div>
+   <div id="formats" role="group" aria-label="Output format" hidden>
+    <button data-mode="key" aria-pressed="true"><svg class="ic"><use href="#i-key"/></svg>Setup key</button>
+    <button data-mode="qr" aria-pressed="false"><svg class="ic"><use href="#i-qr"/></svg>QR code</button>
+    <button data-mode="uri" aria-pressed="false"><svg class="ic"><use href="#i-link"/></svg>OTP URI</button>
+   </div>
+   <div id="list" tabindex="0" aria-label="Imported accounts" hidden></div>
+   <div id="clearZone" hidden><span id="clipText"></span><button id="clear" class="link">Clear clipboard</button></div>
+  </section>
+ </div>
+ <div class="steps">
+  <h2>Move your accounts</h2>
+  <ol>
+   <li><b>Get your QR code</b><p>Look for <b>Show QR code</b>, <b>Export</b>, or <b>Transfer accounts</b> in your authenticator. You can also use a site’s setup QR code.</p></li>
+   <li><b>Choose an output</b><p>Enter a setup key, scan each account’s QR code, or paste an <b>otpauth://</b> URI into your new app.</p></li>
+   <li><b>Verify the transfer</b><p>Test a sign-in before removing your old account. Then clear the list and delete any saved QR images.</p></li>
+  </ol>
+ </div>
+ <footer><svg class="ic"><use href="#i-time"/></svg>Accounts clear after 5 minutes of inactivity. Original image files stay on your device.</footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <div class="sectionTitle"><h2 id="guideTitle">How to use OTP Converter</h2><button class="icon close" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+ <div class="prose">
+  <h3>1. Import an account you own</h3>
+  <p>Look for Show QR code, Export, or Transfer in your authenticator. Scan one code at a time with the camera, or select images containing individual codes or a grid. Compare the imported count with your original list and crop any missed codes into separate images.</p>
+  <p>OTP Converter recognizes standard TOTP and HOTP setup codes (otpauth://) and compatible transfer codes (otpauth-migration://). Paste URIs accepts one link per line. Device pairing codes, encrypted backups, and sign-in approval codes are unsupported.</p>
+  <p>If an import fails, expand the error list to see each filename and cause. Blank scan results and exact duplicates are ignored. The list shows errors from the latest import only.</p>
+  <h3>2. Choose a format</h3>
+  <p><b>Setup key</b> gives you a Base32 key. Enter the account name and match the type, algorithm, digits and period or counter in your destination app.</p>
+  <p><b>QR code</b> shows one account at a time. Use Previous and Next to move through your accounts. In your new authenticator, choose Add account and scan the code. <b>OTP URI</b> copies the same settings as text for an app that supports otpauth:// links.</p>
+  <h3>3. Check the settings</h3>
+  <p>If an export omits the TOTP period, OTP Converter assumes 30 seconds. Some apps ignore non-default settings. Check that both devices show the same time-based code. For HOTP, use the current counter and avoid generating extra codes on the old device.</p>
+  <h3>4. Verify access and clean up</h3>
+  <p>Keep recovery codes and your old authenticator until you can sign in. Click Clear all and delete any saved images, including synced copies. OTP Converter does not modify your source or destination accounts.</p>
+  <p class="note" id="safety"></p>
+  <p class="tiny">OTP Converter · Independent open-source project. QR processing by jsQR and qrcode-generator.</p>
+ </div>
+ <button class="primary close">Done</button>
+</dialog>
+<dialog id="ask" aria-labelledby="question">
+ <h2 id="question">Copy sensitive data?</h2>
+ <p>Your clipboard history or synced devices may retain the secret. Disable clipboard history and sync first. After pasting, overwrite the clipboard with harmless text.</p>
+ <div class="row"><button id="no" class="secondary" autofocus>Cancel</button><button id="yes" class="primary">Copy</button></div>
+</dialog>
+<dialog id="inputBox" aria-labelledby="inputTitle">
+ <h2 id="inputTitle">Paste OTP URIs</h2>
+ <p>Paste one otpauth:// or otpauth-migration:// URI per line. Anyone with this text can generate your codes.</p>
+ <textarea id="uriInput" rows="4" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="OTP URIs" placeholder="otpauth://…" autofocus></textarea>
+ <p id="inputError" role="alert" hidden></p>
+ <div class="row"><button id="cancelInput" class="secondary">Cancel</button><button id="submitInput" class="primary">Import</button></div>
+</dialog>
+<dialog id="codeBox" aria-labelledby="codeTitle">
+ <div class="sectionTitle"><h2 id="codeTitle">Scan in your new app</h2><button id="closeCode" class="icon" aria-label="Close QR code"><svg class="ic"><use href="#i-close"/></svg></button></div>
+ <strong id="who" dir="auto"></strong>
+ <canvas id="outQR" width="1" height="1" aria-label="Sensitive setup QR code"></canvas>
+ <p id="qrNote"></p>
+ <div id="qrNav" hidden>
+  <button id="prevQR" class="secondary"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg>Previous</button>
+  <span id="qrStep" aria-live="polite"></span>
+  <button id="nextQR" class="secondary">Next<svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+ </div>
+ <p class="tiny">Keep this code private. It closes after 60 seconds or when you leave the window.</p>
+ <button id="done" class="primary">Done</button>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>Open this file in a modern browser with JavaScript enabled.</noscript>
+%%SCRIPTS%%
+</body></html>

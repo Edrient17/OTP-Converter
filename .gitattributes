@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+vendor/*.js -text
+vendor/jsQR-LICENSE.txt -text

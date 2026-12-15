@@ -1,0 +1,40 @@
+# Build outputs and SDK cache
+/dist/
+/.build/
+node_modules/
+
+# Editor and OS metadata
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.user
+*.suo
+
+# Use only synthetic fixtures. Never commit real QR images or exports.
+*.kdbx
+*.otpauth
+*.csv
+*.log
+.env
+.env.*
+
+# Keep local QR captures and exports out of Git.
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.zip
+!docs/preview.png
+!tests/fixtures/single.png
+!tests/fixtures/multi.png
+!tests/fixtures/standard.png
+!tests/fixtures/unrelated.png
+!tests/fixtures/part1.png
+!tests/fixtures/part2.png
+!tests/fixtures/broken.png
+!tests/fixtures/negativeid.png
+!tests/fixtures/counter.png
+
+!docs/preview-dark.png
